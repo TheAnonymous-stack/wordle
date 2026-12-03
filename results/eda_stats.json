@@ -1,0 +1,198 @@
+{
+ "top_letter_position": [
+  [
+   "E",
+   5,
+   424
+  ],
+  [
+   "S",
+   1,
+   366
+  ],
+  [
+   "Y",
+   5,
+   364
+  ],
+  [
+   "E",
+   4,
+   318
+  ],
+  [
+   "A",
+   3,
+   307
+  ],
+  [
+   "A",
+   2,
+   304
+  ],
+  [
+   "O",
+   2,
+   279
+  ],
+  [
+   "R",
+   2,
+   267
+  ]
+ ],
+ "neighbourhood_size_counts": {
+  "1": 572,
+  "2": 837,
+  "3": 489,
+  "4": 250,
+  "5": 87,
+  "6": 42,
+  "7": 21,
+  "8": 8,
+  "9": 9
+ },
+ "share_neighbourhood_ge4": 0.18012958963282938,
+ "share_neighbourhood_1": 0.2470842332613391,
+ "largest_neighbourhoods": [
+  [
+   "_ight",
+   [
+    "eight",
+    "fight",
+    "light",
+    "might",
+    "night",
+    "right",
+    "sight",
+    "tight",
+    "wight"
+   ]
+  ],
+  [
+   "_ound",
+   [
+    "bound",
+    "found",
+    "hound",
+    "mound",
+    "pound",
+    "round",
+    "sound",
+    "wound"
+   ]
+  ],
+  [
+   "_atch",
+   [
+    "batch",
+    "catch",
+    "hatch",
+    "latch",
+    "match",
+    "patch",
+    "watch"
+   ]
+  ],
+  [
+   "_ower",
+   [
+    "cower",
+    "lower",
+    "mower",
+    "power",
+    "rower",
+    "sower",
+    "tower"
+   ]
+  ],
+  [
+   "sha_e",
+   [
+    "shade",
+    "shake",
+    "shale",
+    "shame",
+    "shape",
+    "share",
+    "shave"
+   ]
+  ],
+  [
+   "_aste",
+   [
+    "baste",
+    "caste",
+    "haste",
+    "paste",
+    "taste",
+    "waste"
+   ]
+  ],
+  [
+   "_atty",
+   [
+    "batty",
+    "catty",
+    "fatty",
+    "patty",
+    "ratty",
+    "tatty"
+   ]
+  ],
+  [
+   "_illy",
+   [
+    "billy",
+    "dilly",
+    "filly",
+    "hilly",
+    "silly",
+    "willy"
+   ]
+  ]
+ ],
+ "share_repeated_letter": 0.32354211663066956,
+ "n_repeated_letter": 749,
+ "optimal_mean": 3.4211663066954645,
+ "entropy_mean": 3.4634989200863933,
+ "entropy_win_rate": 1.0,
+ "human_mean_fail7": 4.192086845224054,
+ "human_days": 358,
+ "human_fail_rate": 0.027896963427287622,
+ "mcm_cleaning_notes": [
+  "fixed word 'na\u00efve' -> 'naive'",
+  "fixed word 'clen' -> 'clean'",
+  "dropped contest 281 (nymph): percentages sum to 126",
+  "flagged contest 529 (study): 2569 reported results (neighbours ~23873); kept, since only percentages are used"
+ ],
+ "distributions": {
+  "optimal": [
+   0.0,
+   0.033693304535637146,
+   0.5291576673866091,
+   0.4194384449244061,
+   0.017710583153347732,
+   0.0,
+   0.0
+  ],
+  "entropy": [
+   0.0,
+   0.01900647948164147,
+   0.5265658747300216,
+   0.4267818574514039,
+   0.027213822894168467,
+   0.00043196544276457883,
+   0.0
+  ],
+  "human": [
+   0.004689409788826401,
+   0.058568431289667364,
+   0.2276038805836226,
+   0.32934691188877185,
+   0.23658387857202026,
+   0.11531052444980394,
+   0.027896963427287622
+  ]
+ }
+}

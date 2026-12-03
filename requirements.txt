@@ -1,0 +1,6 @@
+numpy
+torch
+pandas
+openpyxl
+matplotlib
+pytest

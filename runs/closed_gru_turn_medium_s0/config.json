@@ -1,0 +1,17 @@
+{
+ "setting": "closed",
+ "arch": "gru_turn",
+ "size": "medium",
+ "layers": 4,
+ "seed": 0,
+ "steps": 30000,
+ "batch": 256,
+ "lr": 0.0003,
+ "warmup": 1000,
+ "eval_every": 2500,
+ "device": "auto",
+ "data": null,
+ "runs_dir": "/Users/hypebeast/Documents/UTM_4th_Year/CSC413/Final_Project/code/runs",
+ "name": null,
+ "weighting": "visits"
+}

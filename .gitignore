@@ -1,0 +1,10 @@
+third_party/
+data/cache/
+data/generated/
+runs/*/last.pt
+__pycache__/
+.pytest_cache/
+*.tmp
+.venv/
+.sync/
+.DS_Store
