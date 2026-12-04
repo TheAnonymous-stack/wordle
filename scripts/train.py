@@ -148,7 +148,7 @@ def main():
         ck = torch.load(last, map_location=dev)
         model.load_state_dict(ck["model"]); opt.load_state_dict(ck["opt"])
         step, best = ck["step"], ck["best"]
-        torch.set_rng_state(ck["rng"])
+        torch.set_rng_state(ck["rng"].cpu())
         print(f"resumed at step {step}", flush=True)
 
     splits = json.load(open(os.path.join(ROOT, "data", "splits.json")))
