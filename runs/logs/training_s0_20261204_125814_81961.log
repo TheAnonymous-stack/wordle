@@ -1,0 +1,63 @@
+>>> --setting closed --arch gru_turn --size small  (seed 0, 30000 steps, device auto)  12:58
+already finished: closed_gru_turn_small_s0
+>>> --setting closed --arch gru_turn --size medium  (seed 0, 30000 steps, device auto)  12:58
+already finished: closed_gru_turn_medium_s0
+>>> --setting closed --arch gru_turn --size large  (seed 0, 30000 steps, device auto)  12:58
+closed_gru_turn_large_s0: 340111 training states, 509222 samples per epoch (visits) on mps
+parameters: core 3,451,264  total 3,601,216
+{"step": 2500, "train_loss": 5.189619173431397, "lr": 0.00029822158054310604, "val_win_rate": 0.3799136069114471, "val_mean_guesses": 5.846436285097192, "elapsed_s": 81.23447322845459, "new_best": true}
+{"step": 5000, "train_loss": 2.2255206386566164, "lr": 0.00028752268165557917, "val_win_rate": 0.7131749460043196, "val_mean_guesses": 4.874082073434125, "elapsed_s": 157.58915305137634, "new_best": true}
+{"step": 7500, "train_loss": 1.4407147881031037, "lr": 0.0002678918774422309, "val_win_rate": 0.7853131749460043, "val_mean_guesses": 4.6, "elapsed_s": 236.6866512298584, "new_best": true}
+{"step": 10000, "train_loss": 1.0549697848796844, "lr": 0.0002407602538239216, "val_win_rate": 0.8239740820734341, "val_mean_guesses": 4.455939524838013, "elapsed_s": 316.04930090904236, "new_best": true}
+{"step": 12500, "train_loss": 0.8191374167323112, "lr": 0.00020810570656835728, "val_win_rate": 0.8561555075593953, "val_mean_guesses": 4.322246220302376, "elapsed_s": 394.46774220466614, "new_best": true}
+{"step": 15000, "train_loss": 0.652032754957676, "lr": 0.00017230875265903138, "val_win_rate": 0.8751619870410368, "val_mean_guesses": 4.244492440604752, "elapsed_s": 471.37099409103394, "new_best": true}
+{"step": 17500, "train_loss": 0.5297604159474373, "lr": 0.00013597899057151173, "val_win_rate": 0.8872570194384449, "val_mean_guesses": 4.184017278617711, "elapsed_s": 548.345938205719, "new_best": true}
+{"step": 20000, "train_loss": 0.4234373836934566, "lr": 0.00010176486050552833, "val_win_rate": 0.9006479481641468, "val_mean_guesses": 4.154211663066954, "elapsed_s": 625.0442490577698, "new_best": true}
+{"step": 22500, "train_loss": 0.34114932444095614, "lr": 7.216057305478784e-05, "val_win_rate": 0.9019438444924406, "val_mean_guesses": 4.142980561555076, "elapsed_s": 703.6950509548187, "new_best": true}
+{"step": 25000, "train_loss": 0.2768870230227709, "lr": 4.9324281217375474e-05, "val_win_rate": 0.8930885529157667, "val_mean_guesses": 4.185961123110151, "elapsed_s": 783.7813549041748}
+{"step": 27500, "train_loss": 0.2316324876576662, "lr": 3.4920751009904904e-05, "val_win_rate": 0.8827213822894169, "val_mean_guesses": 4.19244060475162, "elapsed_s": 860.9988191127777}
+{"step": 30000, "train_loss": 0.20289671282023192, "lr": 2.9999999999999997e-05, "val_win_rate": 0.8872570194384449, "val_mean_guesses": 4.206695464362851, "elapsed_s": 939.8082051277161}
+test {"games": 11575, "win_rate": 0.9074730021598272, "mean_guesses_wins": 3.778941355674029, "mean_guesses_fail7": 4.076976241900648, "distribution": {"1": 1, "2": 265, "3": 4038, "4": 4403, "5": 1345, "6": 452, "X": 1071}}
+finished closed_gru_turn_large_s0 best val mean guesses 4.142980561555076 at step 22500
+>>> --setting closed --arch gru_letter --size small  (seed 0, 30000 steps, device auto)  13:13
+closed_gru_letter_small_s0: 340111 training states, 509222 samples per epoch (visits) on mps
+parameters: core 241,792  total 391,744
+{"step": 2500, "train_loss": 5.890657096195221, "lr": 0.00029822158054310604, "val_win_rate": 0.34967602591792657, "val_mean_guesses": 5.948812095032397, "elapsed_s": 75.360511302948, "new_best": true}
+{"step": 5000, "train_loss": 2.847365199279785, "lr": 0.00028752268165557917, "val_win_rate": 0.6006479481641469, "val_mean_guesses": 5.155507559395248, "elapsed_s": 150.78357911109924, "new_best": true}
+{"step": 7500, "train_loss": 2.0860988904476168, "lr": 0.0002678918774422309, "val_win_rate": 0.7384449244060475, "val_mean_guesses": 4.69438444924406, "elapsed_s": 230.93107295036316, "new_best": true}
+{"step": 10000, "train_loss": 1.709179392528534, "lr": 0.0002407602538239216, "val_win_rate": 0.8032397408207343, "val_mean_guesses": 4.503671706263499, "elapsed_s": 310.64353013038635, "new_best": true}
+{"step": 12500, "train_loss": 1.4850147869586945, "lr": 0.00020810570656835728, "val_win_rate": 0.8539956803455724, "val_mean_guesses": 4.324838012958963, "elapsed_s": 387.9948799610138, "new_best": true}
+{"step": 15000, "train_loss": 1.3289774289131164, "lr": 0.00017230875265903138, "val_win_rate": 0.8790496760259179, "val_mean_guesses": 4.239524838012959, "elapsed_s": 463.77415227890015, "new_best": true}
+{"step": 17500, "train_loss": 1.2255549979925155, "lr": 0.00013597899057151173, "val_win_rate": 0.894816414686825, "val_mean_guesses": 4.184017278617711, "elapsed_s": 539.9859981536865, "new_best": true}
+{"step": 20000, "train_loss": 1.14152639400959, "lr": 0.00010176486050552833, "val_win_rate": 0.9023758099352052, "val_mean_guesses": 4.152915766738661, "elapsed_s": 614.1225430965424, "new_best": true}
+{"step": 22500, "train_loss": 1.0835967382907867, "lr": 7.216057305478784e-05, "val_win_rate": 0.9043196544276458, "val_mean_guesses": 4.119438444924406, "elapsed_s": 687.7525942325592, "new_best": true}
+{"step": 25000, "train_loss": 1.0417486003875733, "lr": 4.9324281217375474e-05, "val_win_rate": 0.9170626349892008, "val_mean_guesses": 4.080777537796976, "elapsed_s": 831.5405752658844, "new_best": true}
+{"step": 27500, "train_loss": 1.0132980120897292, "lr": 3.4920751009904904e-05, "val_win_rate": 0.9198704103671707, "val_mean_guesses": 4.070410367170626, "elapsed_s": 907.5283071994781, "new_best": true}
+{"step": 30000, "train_loss": 0.9953036605119705, "lr": 2.9999999999999997e-05, "val_win_rate": 0.927645788336933, "val_mean_guesses": 4.044276457883369, "elapsed_s": 984.139570236206, "new_best": true}
+test {"games": 11575, "win_rate": 0.9252699784017279, "mean_guesses_wins": 3.7783380018674135, "mean_guesses_fail7": 4.019092872570194, "distribution": {"1": 1, "2": 253, "3": 4147, "4": 4445, "5": 1446, "6": 418, "X": 865}}
+finished closed_gru_letter_small_s0 best val mean guesses 4.044276457883369 at step 30000
+>>> --setting closed --arch gru_letter --size medium  (seed 0, 30000 steps, device auto)  13:30
+closed_gru_letter_medium_s0: 340111 training states, 509222 samples per epoch (visits) on mps
+parameters: core 874,368  total 1,024,320
+{"step": 2500, "train_loss": 5.086846321964264, "lr": 0.00029822158054310604, "val_win_rate": 0.5116630669546436, "val_mean_guesses": 5.416198704103672, "elapsed_s": 82.76441383361816, "new_best": true}
+{"step": 5000, "train_loss": 2.0997695612907408, "lr": 0.00028752268165557917, "val_win_rate": 0.7771058315334773, "val_mean_guesses": 4.594168466522678, "elapsed_s": 170.36372089385986, "new_best": true}
+{"step": 7500, "train_loss": 1.4099421168088913, "lr": 0.0002678918774422309, "val_win_rate": 0.8535637149028078, "val_mean_guesses": 4.312526997840172, "elapsed_s": 255.0037989616394, "new_best": true}
+{"step": 10000, "train_loss": 1.101687603521347, "lr": 0.0002407602538239216, "val_win_rate": 0.8967602591792656, "val_mean_guesses": 4.1457883369330455, "elapsed_s": 343.1104168891907, "new_best": true}
+{"step": 12500, "train_loss": 0.9210593912601471, "lr": 0.00020810570656835728, "val_win_rate": 0.9203023758099352, "val_mean_guesses": 4.050323974082073, "elapsed_s": 429.8126039505005, "new_best": true}
+{"step": 15000, "train_loss": 0.7959148119091988, "lr": 0.00017230875265903138, "val_win_rate": 0.9291576673866091, "val_mean_guesses": 4.000863930885529, "elapsed_s": 520.866369009018, "new_best": true}
+{"step": 17500, "train_loss": 0.7122885662674904, "lr": 0.00013597899057151173, "val_win_rate": 0.9390928725701944, "val_mean_guesses": 3.978401727861771, "elapsed_s": 607.44810795784, "new_best": true}
+{"step": 20000, "train_loss": 0.6411476806998253, "lr": 0.00010176486050552833, "val_win_rate": 0.9429805615550756, "val_mean_guesses": 3.9533477321814257, "elapsed_s": 695.5029590129852, "new_best": true}
+{"step": 22500, "train_loss": 0.5876293864011765, "lr": 7.216057305478784e-05, "val_win_rate": 0.9455723542116631, "val_mean_guesses": 3.9265658747300214, "elapsed_s": 782.0919079780579, "new_best": true}
+{"step": 25000, "train_loss": 0.5485447154641151, "lr": 4.9324281217375474e-05, "val_win_rate": 0.9479481641468682, "val_mean_guesses": 3.924838012958963, "elapsed_s": 870.563756942749, "new_best": true}
+{"step": 27500, "train_loss": 0.5214979813814163, "lr": 3.4920751009904904e-05, "val_win_rate": 0.9503239740820735, "val_mean_guesses": 3.9293736501079914, "elapsed_s": 959.9865920543671}
+{"step": 30000, "train_loss": 0.5059112124681473, "lr": 2.9999999999999997e-05, "val_win_rate": 0.9514038876889849, "val_mean_guesses": 3.9060475161987043, "elapsed_s": 1048.7512497901917, "new_best": true}
+test {"games": 11575, "win_rate": 0.9655291576673866, "mean_guesses_wins": 3.6902290622763063, "mean_guesses_fail7": 3.804319654427646, "distribution": {"1": 1, "2": 314, "3": 4574, "4": 4809, "5": 1213, "6": 265, "X": 399}}
+finished closed_gru_letter_medium_s0 best val mean guesses 3.9060475161987043 at step 30000
+>>> --setting closed --arch gru_letter --size large  (seed 0, 30000 steps, device auto)  13:47
+closed_gru_letter_large_s0: 340111 training states, 509222 samples per epoch (visits) on mps
+parameters: core 3,319,168  total 3,469,120
+{"step": 2500, "train_loss": 4.268019607591629, "lr": 0.00029822158054310604, "val_win_rate": 0.7228941684665227, "val_mean_guesses": 4.734557235421167, "elapsed_s": 155.09923386573792, "new_best": true}
+{"step": 5000, "train_loss": 1.3839150418281556, "lr": 0.00028752268165557917, "val_win_rate": 0.8991360691144709, "val_mean_guesses": 4.1317494600431965, "elapsed_s": 308.2009699344635, "new_best": true}
+{"step": 7500, "train_loss": 0.8864861109137535, "lr": 0.0002678918774422309, "val_win_rate": 0.9386609071274298, "val_mean_guesses": 3.973002159827214, "elapsed_s": 459.402058839798, "new_best": true}
+{"step": 10000, "train_loss": 0.6671680623888969, "lr": 0.0002407602538239216, "val_win_rate": 0.9386609071274298, "val_mean_guesses": 3.9639308855291575, "elapsed_s": 610.2915079593658, "new_best": true}
+{"step": 12500, "train_loss": 0.5260888393521309, "lr": 0.00020810570656835728, "val_win_rate": 0.9576673866090712, "val_mean_guesses": 3.876889848812095, "elapsed_s": 761.326849937439, "new_best": true}

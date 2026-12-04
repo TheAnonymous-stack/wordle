@@ -11,7 +11,7 @@
  "eval_every": 2500,
  "device": "auto",
  "data": null,
- "runs_dir": "/Users/hypebeast/Documents/UTM_4th_Year/CSC413/Final_Project/code/runs",
- "name": "pilot",
+ "runs_dir": "/Users/andyzhu/Documents/wordle/runs",
+ "name": null,
  "weighting": "visits"
 }

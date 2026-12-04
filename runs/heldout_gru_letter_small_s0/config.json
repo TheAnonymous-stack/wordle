@@ -1,0 +1,17 @@
+{
+ "setting": "heldout",
+ "arch": "gru_letter",
+ "size": "small",
+ "layers": 4,
+ "seed": 0,
+ "steps": 30000,
+ "batch": 256,
+ "lr": 0.0003,
+ "warmup": 1000,
+ "eval_every": 2500,
+ "device": "auto",
+ "data": null,
+ "runs_dir": "/Users/andyzhu/Documents/wordle/runs",
+ "name": null,
+ "weighting": "visits"
+}
