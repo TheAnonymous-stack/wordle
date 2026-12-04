@@ -33,27 +33,6 @@ results/         baselines, scored games, summary tables, figures
 | 8. Tables | `python scripts/summarize_results.py` | anywhere | no |
 | 9. Exploratory figures | `python scripts/eda.py` | anywhere | no |
 
-## Local training on macOS
-
-Use the project environment for local training. On macOS 14, install the compatible
-PyTorch version before running the sweep:
-
-```bash
-.venv/bin/python -m pip install -r requirements-macos14.txt
-bash scripts/run_all.sh
-```
-
-PyTorch 2.15 MPS requires macOS 15 or newer. On macOS 14 it can abort with
-`MPSNDArray arrayViewWithShape:strides: unrecognized selector`; CPU fallback for
-unsupported operations cannot recover from this native crash. The macOS 14
-requirements select PyTorch 2.14.1.
-
-The launcher uses `.venv/bin/python` when available, streams output, saves a full
-log under `runs/logs/`, and stops immediately if a run fails. Existing completed
-runs are skipped and checkpoints resume as before. Override the interpreter with
-`PYTHON=/path/to/python` or bypass the GPU with `DEVICE=cpu bash scripts/run_all.sh`.
-`SEED`, `STEPS`, and `LOG_FILE` can also be set in the environment.
-
 ## Key definitions (match the proposal)
 
 * **Teacher**: Selby's exact solver. For a state *s*, V(s) is the total number of guesses
