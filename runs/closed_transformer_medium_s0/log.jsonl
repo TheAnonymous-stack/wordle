@@ -1,0 +1,12 @@
+{"step": 2500, "train_loss": 4.627252938365936, "lr": 0.00029822158054310604, "val_win_rate": 0.5742980561555076, "val_mean_guesses": 5.126565874730022, "elapsed_s": 1617.7993762493134, "new_best": true}
+{"step": 5000, "train_loss": 2.151418919849396, "lr": 0.00028752268165557917, "val_win_rate": 0.8494600431965442, "val_mean_guesses": 4.286609071274298, "elapsed_s": 4571.05376124382, "new_best": true}
+{"step": 7500, "train_loss": 1.5885781502246856, "lr": 0.0002678918774422309, "val_win_rate": 0.9319654427645788, "val_mean_guesses": 3.955075593952484, "elapsed_s": 4711.554109096527, "new_best": true}
+{"step": 10000, "train_loss": 1.3106205825805664, "lr": 0.0002407602538239216, "val_win_rate": 0.9518358531317495, "val_mean_guesses": 3.855939524838013, "elapsed_s": 4894.035739183426, "new_best": true}
+{"step": 12500, "train_loss": 1.1306620732069015, "lr": 0.00020810570656835728, "val_win_rate": 0.9695464362850972, "val_mean_guesses": 3.7669546436285097, "elapsed_s": 5156.97687625885, "new_best": true}
+{"step": 15000, "train_loss": 1.0015190155506135, "lr": 0.00017230875265903138, "val_win_rate": 0.980561555075594, "val_mean_guesses": 3.710583153347732, "elapsed_s": 5434.348100185394, "new_best": true}
+{"step": 17500, "train_loss": 0.9142582438230514, "lr": 0.00013597899057151173, "val_win_rate": 0.9829373650107991, "val_mean_guesses": 3.698704103671706, "elapsed_s": 6229.443107128143, "new_best": true}
+{"step": 20000, "train_loss": 0.8388323853492737, "lr": 0.00010176486050552833, "val_win_rate": 0.9861771058315335, "val_mean_guesses": 3.6764578833693307, "elapsed_s": 6356.181950092316, "new_best": true}
+{"step": 22500, "train_loss": 0.7844418590307236, "lr": 7.216057305478784e-05, "val_win_rate": 0.9861771058315335, "val_mean_guesses": 3.6704103671706263, "elapsed_s": 7537.483122110367, "new_best": true}
+{"step": 25000, "train_loss": 0.7429477806091309, "lr": 4.9324281217375474e-05, "val_win_rate": 0.988768898488121, "val_mean_guesses": 3.6494600431965445, "elapsed_s": 8236.94720005989, "new_best": true}
+{"step": 27500, "train_loss": 0.7144386948943138, "lr": 3.4920751009904904e-05, "val_win_rate": 0.9904967602591793, "val_mean_guesses": 3.638876889848812, "elapsed_s": 8365.645586967468, "new_best": true}
+{"step": 30000, "train_loss": 0.698502228307724, "lr": 2.9999999999999997e-05, "val_win_rate": 0.9911447084233261, "val_mean_guesses": 3.638228941684665, "elapsed_s": 8494.477288007736, "new_best": true}
