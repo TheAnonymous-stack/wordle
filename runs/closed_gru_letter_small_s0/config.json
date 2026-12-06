@@ -9,9 +9,9 @@
  "lr": 0.0003,
  "warmup": 1000,
  "eval_every": 2500,
- "device": "auto",
+ "device": "cuda",
  "data": null,
- "runs_dir": "/Users/andyzhu/Documents/wordle/runs",
+ "runs_dir": "/kaggle/working/wordle/runs",
  "name": null,
  "weighting": "visits"
 }
