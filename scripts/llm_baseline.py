@@ -9,15 +9,21 @@ accepted word is rejected (as in the real game) and the LLM is asked again, up t
 3 times per turn; rejected replies do not use up a guess but are logged.
 
 Usage (held-out test words, as for the models):
-  export ANTHROPIC_API_KEY=...      # or OPENAI_API_KEY=...
+  bash scripts/run_llm_baseline.sh   # asks for provider, model, key and limit
+or
+  export ANTHROPIC_API_KEY=...      # or OPENAI_API_KEY / GEMINI_API_KEY; asked for if unset
   python scripts/llm_baseline.py --provider anthropic --model <model-id> [--limit 20]
   python scripts/llm_baseline.py --provider openai    --model <model-id>
+  python scripts/llm_baseline.py --provider gemini    --model <model-id>
+  python scripts/llm_baseline.py --provider compatible --base-url <https://.../v1> --model <model-id>
+    (any other service with an OpenAI-compatible chat-completions API; key from LLM_API_KEY)
 Output: results/baselines/llm_<model>_heldout_test.json (same format as the
 models' games, scored by scripts/score_games.py) and a full transcript log
 results/baselines/llm_<model>_transcripts.jsonl. Reruns skip finished games.
 Only the Python standard library is needed.
 """
 import argparse
+import getpass
 import json
 import os
 import re
@@ -41,19 +47,33 @@ Think about which words are still possible, then reply with your guess on the la
 line in the form: GUESS: XXXXX"""
 
 
-def call_llm(provider, model, messages, temperature, max_tokens):
+API_KEY = None
+BASE_URL = {  # OpenAI-style chat-completions endpoints (base URL; "chat/completions" is appended)
+    "openai": "https://api.openai.com/v1/",
+    "gemini": "https://generativelanguage.googleapis.com/v1beta/openai/",
+}
+KEY_ENV = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "gemini": "GEMINI_API_KEY",
+           "compatible": "LLM_API_KEY"}
+
+
+def call_llm(provider, model, messages, temperature, max_tokens, base_url=None):
     if provider == "anthropic":
         url = "https://api.anthropic.com/v1/messages"
-        headers = {"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01",
+        headers = {"x-api-key": API_KEY, "anthropic-version": "2023-06-01",
                    "content-type": "application/json"}
-        body = {"model": model, "max_tokens": max_tokens, "temperature": temperature,
-                "system": SYSTEM, "messages": messages}
-    elif provider == "openai":
-        url = "https://api.openai.com/v1/chat/completions"
-        headers = {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"],
+        body = {"model": model, "max_tokens": max_tokens, "system": SYSTEM, "messages": messages}
+        if temperature is not None:
+            body["temperature"] = temperature
+    elif provider in ("openai", "gemini", "compatible"):
+        base = base_url or BASE_URL[provider]
+        url = base.rstrip("/") + "/chat/completions"
+        headers = {"Authorization": "Bearer " + API_KEY,
                    "content-type": "application/json"}
-        body = {"model": model, "temperature": temperature, "max_tokens": max_tokens,
-                "messages": [{"role": "system", "content": SYSTEM}] + messages}
+        body = {"model": model, "messages": [{"role": "system", "content": SYSTEM}] + messages}
+        # OpenAI's current models want max_completion_tokens; other compatible APIs use max_tokens.
+        body["max_completion_tokens" if provider == "openai" else "max_tokens"] = max_tokens
+        if temperature is not None:
+            body["temperature"] = temperature
     else:
         raise ValueError(provider)
     for attempt in range(6):
@@ -63,7 +83,7 @@ def call_llm(provider, model, messages, temperature, max_tokens):
                 out = json.loads(r.read())
             if provider == "anthropic":
                 return "".join(b.get("text", "") for b in out["content"] if b.get("type") == "text")
-            return out["choices"][0]["message"]["content"]
+            return out["choices"][0]["message"].get("content") or ""
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 529) and attempt < 5:
                 time.sleep(2 ** attempt * 5)
@@ -84,7 +104,8 @@ def play_one(answer, args, valid):
     guesses, transcript, rejected = [], [], 0
     while len(guesses) < 6:
         for _ in range(4):
-            reply = call_llm(args.provider, args.model, messages, args.temperature, args.max_tokens)
+            reply = call_llm(args.provider, args.model, messages, args.temperature, args.max_tokens,
+                             args.base_url)
             messages.append({"role": "assistant", "content": reply})
             g = parse_guess(reply)
             if g in valid:
@@ -106,12 +127,22 @@ def play_one(answer, args, valid):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--provider", choices=["anthropic", "openai"], required=True)
+    ap.add_argument("--provider", choices=["anthropic", "openai", "gemini", "compatible"], required=True)
+    ap.add_argument("--base-url", default=None,
+                    help="API base URL for --provider compatible (e.g. https://api.example.com/v1)")
     ap.add_argument("--model", required=True)
-    ap.add_argument("--temperature", type=float, default=0.0)
+    ap.add_argument("--temperature", type=lambda v: None if v.lower() == "none" else float(v), default=0.0,
+                    help='sampling temperature, or "none" to leave it out (reasoning models reject it)')
     ap.add_argument("--max-tokens", type=int, default=1024)
     ap.add_argument("--limit", type=int, default=None, help="play only the first N test words")
     args = ap.parse_args()
+    global API_KEY
+    if args.provider == "compatible" and not args.base_url:
+        sys.exit("--provider compatible needs --base-url")
+    env = KEY_ENV[args.provider]
+    API_KEY = os.environ.get(env) or getpass.getpass(f"{env} (input hidden, not saved): ").strip()
+    if not API_KEY:
+        sys.exit("no API key given")
     splits = json.load(open(os.path.join(core.ROOT, "data", "splits.json")))
     words = splits["heldout"]["test"][: args.limit]
     valid = set(core.guesses())
@@ -121,7 +152,7 @@ def main():
     path = os.path.join(out_dir, f"llm_{tag}_heldout_test.json")
     log_path = os.path.join(out_dir, f"llm_{tag}_transcripts.jsonl")
     games = json.load(open(path)) if os.path.exists(path) else {}
-    meta = {"provider": args.provider, "model": args.model, "temperature": args.temperature,
+    meta = {"provider": args.provider, "base_url": args.base_url, "model": args.model, "temperature": args.temperature,
             "max_tokens": args.max_tokens, "system_prompt": SYSTEM, "started": time.ctime()}
     with open(log_path, "a") as log:
         log.write(json.dumps({"meta": meta}) + "\n")
