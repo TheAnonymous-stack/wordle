@@ -26,7 +26,7 @@ RES = os.path.join(core.ROOT, "results")
 
 def player_files():
     out = []
-    for f in sorted(glob.glob(os.path.join(core.ROOT, "runs", "*", "games_test.json"))):
+    for f in sorted(glob.glob(os.path.join(core.ROOT, "runs", "*_s[0-9]*", "games_test.json"))):
         run = os.path.basename(os.path.dirname(f))
         setting = run.split("_")[0]
         out.append((run, setting, f))

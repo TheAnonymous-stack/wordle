@@ -1,0 +1,42 @@
+  group 0/5 (slier, 7170 decisions) t=0s
+scored runs/closed_gru_letter_large_s0/games_test.json: 31827 decisions (0 unscored)
+  group 0/5 (slier, 7019 decisions) t=0s
+scored runs/closed_gru_letter_medium_s0/games_test.json: 32061 decisions (0 unscored)
+  group 0/5 (slier, 7452 decisions) t=0s
+scored runs/closed_gru_letter_small_s0/games_test.json: 34081 decisions (0 unscored)
+  group 0/5 (slier, 7904 decisions) t=0s
+scored runs/closed_gru_turn_large_s0/games_test.json: 34545 decisions (0 unscored)
+  group 0/5 (slier, 8292 decisions) t=0s
+scored runs/closed_gru_turn_medium_s0/games_test.json: 36190 decisions (0 unscored)
+  group 0/5 (slier, 8800 decisions) t=0s
+scored runs/closed_gru_turn_small_s0/games_test.json: 39588 decisions (0 unscored)
+skip runs/closed_transformer_large_s0/games_test.scored.json
+  group 0/5 (slier, 6652 decisions) t=0s
+scored runs/closed_transformer_medium_L2_s0/games_test.json: 30890 decisions (0 unscored)
+  group 0/5 (slier, 6423 decisions) t=0s
+scored runs/closed_transformer_medium_L6_s0/games_test.json: 30053 decisions (0 unscored)
+  group 0/5 (slier, 6485 decisions) t=0s
+scored runs/closed_transformer_medium_s0/games_test.json: 30254 decisions (0 unscored)
+  group 0/5 (slier, 6965 decisions) t=0s
+scored runs/closed_transformer_small_s0/games_test.json: 32266 decisions (0 unscored)
+  group 0/1 (slate, 1035 decisions) t=0s
+scored runs/heldout_gru_letter_large_s0/games_test.json: 1267 decisions (0 unscored)
+  group 0/1 (slate, 1087 decisions) t=0s
+scored runs/heldout_gru_letter_medium_s0/games_test.json: 1319 decisions (0 unscored)
+  group 0/1 (slate, 1119 decisions) t=0s
+scored runs/heldout_gru_letter_small_s0/games_test.json: 1351 decisions (0 unscored)
+  group 0/1 (slate, 1074 decisions) t=0s
+scored runs/heldout_gru_turn_large_s0/games_test.json: 1306 decisions (0 unscored)
+  group 0/1 (slate, 1132 decisions) t=0s
+scored runs/heldout_gru_turn_medium_s0/games_test.json: 1364 decisions (0 unscored)
+  group 0/1 (slate, 1141 decisions) t=0s
+scored runs/heldout_gru_turn_small_s0/games_test.json: 1373 decisions (0 unscored)
+skip runs/heldout_transformer_large_s0/games_test.scored.json
+  group 0/1 (slate, 1076 decisions) t=0s
+scored runs/heldout_transformer_medium_L2_s0/games_test.json: 1308 decisions (0 unscored)
+  group 0/1 (slate, 1038 decisions) t=0s
+scored runs/heldout_transformer_medium_L6_s0/games_test.json: 1270 decisions (0 unscored)
+  group 0/1 (slate, 1036 decisions) t=0s
+scored runs/heldout_transformer_medium_s0/games_test.json: 1268 decisions (0 unscored)
+  group 0/1 (slate, 1097 decisions) t=0s
+scored runs/heldout_transformer_small_s0/games_test.json: 1329 decisions (0 unscored)

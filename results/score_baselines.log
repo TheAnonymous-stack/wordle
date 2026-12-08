@@ -1,0 +1,7 @@
+skip results/baselines/letter_frequency_heldout_test.scored.json
+  group 0/5 (teras, 5755 decisions) t=0s
+scored results/baselines/entropy_closed_test.json: 28611 decisions (0 unscored)
+  group 0/5 (slier, 6167 decisions) t=0s
+scored results/baselines/letter_frequency_closed_test.json: 30555 decisions (0 unscored)
+  group 0/222 (rivet, 10 decisions) t=0s
+  group 20/222 (jumpy, 4 decisions) t=419s

@@ -51,10 +51,16 @@ TAG="$(printf '%s' "$MODEL" | sed -E 's/[^A-Za-z0-9.-]+/-/g')"
 OUT="results/baselines/llm_${TAG}_heldout_test.json"
 echo "games: $OUT"
 echo "transcripts: results/baselines/llm_${TAG}_transcripts.jsonl"
+SOLVER_OK=0
 if [ -x third_party/selby/wordle_query ]; then
+  # the binary may have been built for another OS (exit 126 = cannot execute, 127 = not found)
+  rc=0; third_party/selby/wordle_query -h </dev/null >/dev/null 2>&1 || rc=$?
+  [ "$rc" -ne 126 ] && [ "$rc" -ne 127 ] && SOLVER_OK=1
+fi
+if [ "$SOLVER_OK" = 1 ]; then
   echo "scoring decisions against the optimal solver..."
   "$PYTHON" scripts/score_games.py "$OUT" && "$PYTHON" scripts/summarize_results.py
 else
-  echo "Solver not built here, so decisions were not scored."
+  echo "Solver not built for this machine, so decisions were not scored (the games are saved)."
   echo "Either run 'bash scripts/build_solver.sh' and re-run this script, or send $OUT to be scored."
 fi

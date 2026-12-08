@@ -79,16 +79,30 @@ def call_llm(provider, model, messages, temperature, max_tokens, base_url=None):
     for attempt in range(6):
         try:
             req = urllib.request.Request(url, json.dumps(body).encode(), headers)
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=600) as r:
                 out = json.loads(r.read())
             if provider == "anthropic":
-                return "".join(b.get("text", "") for b in out["content"] if b.get("type") == "text")
-            return out["choices"][0]["message"].get("content") or ""
+                text = "".join(b.get("text", "") for b in out["content"] if b.get("type") == "text")
+                stop = out.get("stop_reason")
+            else:
+                text = out["choices"][0]["message"].get("content") or ""
+                stop = out["choices"][0].get("finish_reason")
+            if not text.strip() and stop in ("max_tokens", "length"):
+                # the model's hidden thinking used up the whole output limit; not a real move
+                raise SystemExit("The model used all --max-tokens on thinking and returned no text. "
+                                 "Delete this model's llm_* files and re-run with a larger limit (e.g. 16000).")
+            return text, stop
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 529) and attempt < 5:
                 time.sleep(2 ** attempt * 5)
                 continue
             raise RuntimeError(f"HTTP {e.code}: {e.read()[:500]!r}")
+        except (TimeoutError, urllib.error.URLError) as e:   # slow reply or dropped connection
+            if attempt < 5:
+                print(f"  network problem ({e}); retrying", flush=True)
+                time.sleep(2 ** attempt * 5)
+                continue
+            raise
 
 
 def parse_guess(text):
@@ -99,14 +113,23 @@ def parse_guess(text):
     return words[-1].lower() if words else None
 
 
+# An empty reply (e.g. stop_reason "refusal") is NOT resent: resending refused requests can get the
+# model suspended for the organization. It is handled like any invalid reply (asked again, at most 4
+# times per turn), exactly as in the first runs, and its stop reason is recorded.
+EMPTY_RETRIES = 0
+
+
 def play_one(answer, args, valid):
     messages = [{"role": "user", "content": "New game. Make your first guess."}]
     guesses, transcript, rejected = [], [], 0
+    empty = []                                   # stop reasons of empty replies
     while len(guesses) < 6:
         for _ in range(4):
-            reply = call_llm(args.provider, args.model, messages, args.temperature, args.max_tokens,
-                             args.base_url)
-            messages.append({"role": "assistant", "content": reply})
+            reply, stop = call_llm(args.provider, args.model, messages, args.temperature,
+                                   args.max_tokens, args.base_url)
+            if not reply.strip():
+                empty.append(stop)
+            messages.append({"role": "assistant", "content": reply or "(no reply)"})
             g = parse_guess(reply)
             if g in valid:
                 break
@@ -122,7 +145,8 @@ def play_one(answer, args, valid):
         messages.append({"role": "user", "content":
                          f"{g.upper()} -> {fb}. You have {6 - len(guesses)} guesses left. Next guess?"})
     won = bool(guesses) and guesses[-1] == answer
-    return {"answer": answer, "guesses": guesses, "won": won, "rejected_replies": rejected}, messages
+    return {"answer": answer, "guesses": guesses, "won": won, "rejected_replies": rejected,
+            "empty_reply_stop_reasons": empty}, messages
 
 
 def main():
@@ -152,7 +176,7 @@ def main():
     path = os.path.join(out_dir, f"llm_{tag}_heldout_test.json")
     log_path = os.path.join(out_dir, f"llm_{tag}_transcripts.jsonl")
     games = json.load(open(path)) if os.path.exists(path) else {}
-    meta = {"provider": args.provider, "base_url": args.base_url, "model": args.model, "temperature": args.temperature,
+    meta = {"empty_retries": EMPTY_RETRIES, "provider": args.provider, "base_url": args.base_url, "model": args.model, "temperature": args.temperature,
             "max_tokens": args.max_tokens, "system_prompt": SYSTEM, "started": time.ctime()}
     with open(log_path, "a") as log:
         log.write(json.dumps({"meta": meta}) + "\n")
@@ -165,7 +189,8 @@ def main():
             log.flush()
             json.dump(games, open(path, "w"))
             print(f"[{i + 1}/{len(words)}] {w}: {'won' if game['won'] else 'lost'} in "
-                  f"{len(game['guesses'])} ({game['rejected_replies']} rejected)", flush=True)
+                  f"{len(game['guesses'])} ({game['rejected_replies']} rejected, "
+                  f"{len(game['empty_reply_stop_reasons'])} empty replies)", flush=True)
     wins = [g for g in games.values() if g["won"]]
     print(f"win rate {len(wins) / len(games):.3f}, mean guesses (fail=7) "
           f"{sum(len(g['guesses']) if g['won'] else 7 for g in games.values()) / len(games):.3f}")
