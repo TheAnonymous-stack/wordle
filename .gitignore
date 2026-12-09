@@ -9,3 +9,4 @@ __pycache__/
 .sync/
 .DS_Store
 runs/logs/*.scored.json
+runs/logs/
