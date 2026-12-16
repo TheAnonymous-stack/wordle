@@ -1,13 +1,12 @@
-"""Teacher: exact optimal values from Selby's solver, plus optimal-guess sets.
-
-A state is a game history: a tuple of (guess, pattern) pairs. For a state s and
-a guess g, the solver gives
+"""
+Teacher: exact optimal values from Selby's solver, plus optimal-guess sets.
+A state is a game history: a tuple of (guess, pattern) pairs. 
+For a state s and a guess g, the solver gives
     V(s)    = sum over the answers still possible of the number of guesses still
               needed under optimal play (counting the next guess),
     Q(s, g) = the same sum if g is played next and play is optimal afterwards.
 Expected remaining guesses = V(s) / n, with n the number of answers still possible.
-
-The optimal set O_s (the training target) is the solver's own best guess plus
+The optimal set O_s (the training target) is the solver's own best guess and
 every one of the K highest-entropy guesses with Q(s, g) == V(s).
 """
 from __future__ import annotations
@@ -27,14 +26,8 @@ SOLVER_BIN = os.path.join(core.SELBY_DIR, "wordle_query")
 
 
 class Solver:
-    """A long-running wordle_query process. Answers are cached per query string."""
-
     """
-    Known issue: when one process answers states from many unrelated parts of the
-    game (e.g. different openings), Selby's search cache can trip an internal
-    assertion. We therefore use one process per opening group, and if the
-    process dies we restart it and resend the unanswered queries. A query that
-    crashes a fresh process twice is recorded as failed (score -1).
+    A long-running wordle_query process. Answers are cached per query string.
     """
 
     def __init__(self, answer_pool: list[str] | None = None, max_guesses: int = 6,
@@ -67,7 +60,9 @@ class Solver:
         self._start()
 
     def _run(self, todo: list[str]) -> list[str]:
-        """Send queries; return the ones left unanswered if the process died."""
+        """
+        Send queries. Return the ones left unanswered if the process died.
+        """
         def writer():
             try:
                 for q in todo:
@@ -91,7 +86,9 @@ class Solver:
         return [q for q in todo if q not in answered]
 
     def query_many(self, queries: list[str]) -> list[tuple[int, str, int]]:
-        """Return (score, best_word, n_hidden) for each query (solver -w syntax)."""
+        """
+        Return (score, best_word, n_hidden) for each query (solver -w syntax)
+        """
         todo = [q for q in dict.fromkeys(queries) if q not in self.cache]
         with self.lock:
             strikes: dict[str, int] = {}
@@ -119,12 +116,12 @@ class Solver:
 
 @dataclass
 class Label:
-    history: tuple                      # ((guess, pattern), ...)
-    n_candidates: int                   # answers still possible
-    value: int                          # V(s), summed over candidates
-    optimal: list[str] = field(default_factory=list)   # O_s
-    best: str = ""                      # the solver's own choice
-    q_values: dict = field(default_factory=dict)       # Q(s, g) for evaluated guesses
+    history: tuple # ((guess, pattern), ...)
+    n_candidates: int # answers still possible
+    value: int # V(s), summed over candidates
+    optimal: list[str] = field(default_factory=list) # O_s
+    best: str = "" # the solver's own choice
+    q_values: dict = field(default_factory=dict) # Q(s, g) for evaluated guesses
 
     @property
     def expected_remaining(self) -> float:
@@ -132,8 +129,9 @@ class Label:
 
 
 def shortlist(cand_idx, k: int) -> list[str]:
-    """K highest-entropy accepted guesses for this candidate set; ties broken in
-    favour of guesses that could still be the answer, then alphabetically."""
+    """
+    K highest entropy accepted guesses for this candidate set.
+    Ties broken in favour of guesses that could still be the answer, then alphabetically."""
     G = core.guesses()
     h = core.entropies(cand_idx)
     is_cand = np.zeros(len(G), dtype=bool)
@@ -149,13 +147,13 @@ def shortlist(cand_idx, k: int) -> list[str]:
 def label_states(solver: Solver, histories: list[tuple], k: int = 5,
                  opening_optimal: tuple[str, ...] = ("salet",),
                  answer_pool_idx=None) -> list[Label]:
-    """Compute O_s for a batch of states with one solver.
-
+    """
+    Compute O_s for a batch of states with one solver.
     Shortcuts that need no solver call (exact by construction):
-      * empty history: O = opening_optimal (SALET is the unique optimal opening
-        for the original lists; Cunanan & Thielscher 2023);
-      * 1 candidate: O = {that answer}, V = 1;
-      * 2 candidates: O = both, V = 3 (guess one: 1 or 2 guesses).
+      - empty history: O = opening_optimal (SALET is the unique optimal opening
+        for the original lists; Cunanan & Thielscher 2023)
+      - 1 candidate: O = {that answer}, V = 1
+      - 2 candidates: O = both, V = 3 (guess one: 1 or 2 guesses).
     """
     labels, pending = [], []
     for hist in histories:
@@ -199,6 +197,8 @@ def label_states(solver: Solver, histories: list[tuple], k: int = 5,
 
 
 def is_usable(lab: Label) -> bool:
-    """A label can be trained on if the solver answered and the game can still be
-    won within six guesses under optimal play."""
+    """
+    A label can be trained on if the solver answered and the game can still be
+    won within 6 guesses under optimal play.
+    """
     return bool(lab.optimal) and (lab.value == -1 or lab.value < INFINITY // 2)

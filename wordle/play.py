@@ -1,8 +1,8 @@
-"""Play complete games with any policy, in batches.
-
+"""
+Play complete games with any policy, in batches.
 A policy is a function: list of histories -> list of guesses (one per history).
-Games are recorded as lists of guesses; a game is lost if the answer is not
-found within six guesses.
+Games are recorded as lists of guesses.
+A game is lost if the answer is not found within six guesses.
 """
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ from wordle import core
 
 def play_games(policy, answers: list[str], prefix_fn=None, max_turns: int = 6,
                batch_size: int = 4096):
-    """Returns {answer_or_key: {"guesses": [...], "won": bool}} for (key, answer) pairs.
-
+    """
+    Returns {answer_or_key: {"guesses": [...], "won": bool}} for (key, answer) pairs.
     answers may be a list of answers, or a list of (key, answer) pairs when the
     same answer is played several times (e.g. once per forced opening).
     prefix_fn(key) -> forced first guesses (default none).
@@ -68,9 +68,11 @@ def summarize(games: dict, fail_value: int = 7) -> dict:
     }
 
 
-# ------------------------------------------------------------- baselines --
+# BASELINES
 class RandomConsistent:
-    """Uniformly random word among the answers still consistent with the feedback."""
+    """
+    Uniformly random word among the answers still consistent with the feedback
+    """
 
     def __init__(self, seed=0, answer_pool_idx=None):
         self.rng = random.Random(seed)
@@ -85,10 +87,12 @@ class RandomConsistent:
 
 
 class LetterFrequency:
-    """Among the answers still consistent with the feedback, guess the one whose
+    """
+    Among the answers still consistent with the feedback, guess the one whose
     letters are most common in those answers: score = sum over positions of the
     positional letter frequency + sum over distinct letters of the overall letter
-    frequency (ties broken alphabetically)."""
+    frequency (ties broken alphabetically).
+    """
 
     def __init__(self, answer_pool_idx=None):
         self.pool = answer_pool_idx
@@ -117,9 +121,11 @@ class LetterFrequency:
 
 
 class EntropyHeuristic:
-    """Equation 1: the accepted guess with maximal entropy over the answers still
-    possible; ties broken in favour of guesses that could still be the answer,
-    then alphabetically. With one candidate left, guess it."""
+    """
+    The accepted guess with maximal entropy over the answers still
+    possible. Ties broken in favour of guesses that could still be the answer,
+    then alphabetically. 
+    """
 
     def __init__(self, answer_pool_idx=None, opening="soare"):
         self.pool = answer_pool_idx
@@ -145,7 +151,9 @@ class EntropyHeuristic:
 
 
 class TeacherPolicy:
-    """The optimal solver: plays the solver's own best guess."""
+    """
+    The optimal solver: plays the solver's own best guess.
+    """
 
     def __init__(self, solver, opening="salet", answer_pool_idx=None):
         from wordle.teacher import label_states
