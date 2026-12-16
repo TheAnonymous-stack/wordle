@@ -1,9 +1,10 @@
-"""Humans (MCM 2023 Problem C, Twitter-reported results) vs the solvers, on the same answer words.
-
-Closed world: every MCM day whose answer is in the 2,315-word list; a player's score
-for a word is its mean over the 5 test openings (the opening is forced, which the
-humans' free choice is not). Held out: only MCM days whose answer is one of the 232
-held-out test words; the models pick their own opening there.
+"""
+Humans vs the solvers, on the same answer words.
+Closed world: every MCM day whose answer is in the 2,315-word list
+A player's score for a word is its mean over the 5 test openings (the opening is forced, which the
+humans' free choice is not). 
+Held out: only MCM days whose answer is one of the 232 held-out test words
+The models pick their own opening in held-out setting.
 Writes results/human_comparison.csv and .md. Mean guesses count a loss as 7.
 """
 import csv
