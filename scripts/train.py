@@ -1,13 +1,9 @@
-"""Train one model (resumable). Works on CUDA (Colab), Apple MPS, or CPU.
-
-Example:
-  python scripts/train.py --setting closed --arch transformer --size medium
-  python scripts/train.py --setting heldout --arch gru_turn --size small --seed 1
-
+"""
+Train one model (resumable). Works on CUDA (Colab), Apple MPS, or CPU.
 Checkpoints are chosen by validation performance in complete games
-(mean guesses, counting a loss as 7), evaluated every --eval-every steps:
+(mean guesses, counting a loss as 7)
   closed world: games for all answers from the validation openings
-  held out:     games for the 231 validation answers, model plays from scratch
+  held out: games for the 231 validation answers, model plays from scratch
 Outputs go to runs/<run_name>/: best.pt, last.pt, log.jsonl, config.json.
 """
 import argparse
