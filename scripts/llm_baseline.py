@@ -1,26 +1,13 @@
-"""LLM baseline: an LLM plays Wordle through this harness (you run it with your API key).
+"""
+An LLM plays Wordle through this harness.
 
 The harness holds the hidden answer. The LLM only ever sees the rules, its own
-previous guesses and their colour feedback; it never sees this code or the answer.
+previous guesses and their colour feedback. The LLM never sees this code or the answer.
 The harness, not the LLM, records every guess and whether the game was won.
 
-One game = one conversation of at most six guesses. A reply that is not a valid
+One game = one conversation of at most 6 guesses. A reply that is not a valid
 accepted word is rejected (as in the real game) and the LLM is asked again, up to
-3 times per turn; rejected replies do not use up a guess but are logged.
-
-Usage (held-out test words, as for the models):
-  bash scripts/run_llm_baseline.sh   # asks for provider, model, key and limit
-or
-  export ANTHROPIC_API_KEY=...      # or OPENAI_API_KEY / GEMINI_API_KEY; asked for if unset
-  python scripts/llm_baseline.py --provider anthropic --model <model-id> [--limit 20]
-  python scripts/llm_baseline.py --provider openai    --model <model-id>
-  python scripts/llm_baseline.py --provider gemini    --model <model-id>
-  python scripts/llm_baseline.py --provider compatible --base-url <https://.../v1> --model <model-id>
-    (any other service with an OpenAI-compatible chat-completions API; key from LLM_API_KEY)
-Output: results/baselines/llm_<model>_heldout_test.json (same format as the
-models' games, scored by scripts/score_games.py) and a full transcript log
-results/baselines/llm_<model>_transcripts.jsonl. Reruns skip finished games.
-Only the Python standard library is needed.
+3 times per turn. Rejected replies do not use up a guess but are logged.
 """
 import argparse
 import getpass
@@ -48,7 +35,7 @@ line in the form: GUESS: XXXXX"""
 
 
 API_KEY = None
-BASE_URL = {  # OpenAI-style chat-completions endpoints (base URL; "chat/completions" is appended)
+BASE_URL = { 
     "openai": "https://api.openai.com/v1/",
     "gemini": "https://generativelanguage.googleapis.com/v1beta/openai/",
 }
@@ -88,7 +75,7 @@ def call_llm(provider, model, messages, temperature, max_tokens, base_url=None):
                 text = out["choices"][0]["message"].get("content") or ""
                 stop = out["choices"][0].get("finish_reason")
             if not text.strip() and stop in ("max_tokens", "length"):
-                # the model's hidden thinking used up the whole output limit; not a real move
+                # the model's hidden thinking used up the whole output limit so not a real move
                 raise SystemExit("The model used all --max-tokens on thinking and returned no text. "
                                  "Delete this model's llm_* files and re-run with a larger limit (e.g. 16000).")
             return text, stop
@@ -97,7 +84,7 @@ def call_llm(provider, model, messages, temperature, max_tokens, base_url=None):
                 time.sleep(2 ** attempt * 5)
                 continue
             raise RuntimeError(f"HTTP {e.code}: {e.read()[:500]!r}")
-        except (TimeoutError, urllib.error.URLError) as e:   # slow reply or dropped connection
+        except (TimeoutError, urllib.error.URLError) as e: # slow reply or dropped connection
             if attempt < 5:
                 print(f"  network problem ({e}); retrying", flush=True)
                 time.sleep(2 ** attempt * 5)
@@ -109,26 +96,33 @@ def parse_guess(text):
     m = re.findall(r"GUESS:\s*([A-Za-z]{5})\b", text)
     if m:
         return m[-1].lower()
+    # Without a GUESS: line, accept only a short reply such as "CRANE". Taking the last
+    # five letter word of a long reply would turn the model's reasoning into a guess.
     words = re.findall(r"\b([A-Za-z]{5})\b", text)
-    return words[-1].lower() if words else None
+    if len(text.split()) <= 3 and words:
+        return words[-1].lower()
+    return None
 
 
-# An empty reply (e.g. stop_reason "refusal") is NOT resent: resending refused requests can get the
-# model suspended for the organization. It is handled like any invalid reply (asked again, at most 4
-# times per turn), exactly as in the first runs, and its stop reason is recorded.
+# An empty reply is NOT resent: resending refused requests can get the
+# model suspended for the account. It is handled like any invalid reply (asked again, at most 4
+# times per turn), exactly as in the first runs, and its stop reason is recorded
 EMPTY_RETRIES = 0
 
 
 def play_one(answer, args, valid):
     messages = [{"role": "user", "content": "New game. Make your first guess."}]
     guesses, transcript, rejected = [], [], 0
-    empty = []                                   # stop reasons of empty replies
+    empty = [] # stop reasons of empty replies
     while len(guesses) < 6:
         for _ in range(4):
             reply, stop = call_llm(args.provider, args.model, messages, args.temperature,
                                    args.max_tokens, args.base_url)
             if not reply.strip():
                 empty.append(stop)
+            elif stop in ("max_tokens", "length"):
+                empty.append(stop) # cut off by the token limit: not a finished reply
+                reply = ""
             messages.append({"role": "assistant", "content": reply or "(no reply)"})
             g = parse_guess(reply)
             if g in valid:
@@ -137,7 +131,7 @@ def play_one(answer, args, valid):
             messages.append({"role": "user", "content":
                              f"'{(g or '').upper()}' is not an accepted word. Guess again (GUESS: XXXXX)."})
         else:
-            break                                    # gave up after repeated invalid replies
+            break # gave up after repeated invalid replies
         fb = core.feedback(g, answer)
         guesses.append(g)
         if fb == "GGGGG":
