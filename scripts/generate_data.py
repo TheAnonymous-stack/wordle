@@ -1,18 +1,5 @@
-"""Generate the labelled datasets for both settings (resumable, parallel).
-
-Usage:  python scripts/generate_data.py --workers 2 [--settings closed heldout]
-
-Output (data/generated/<setting>/):
-  train_<opening>.jsonl.gz   training states from teacher games that open with
-                             <opening>, plus one perturbed game per answer
-  eval_<opening>.jsonl.gz    (closed world only) teacher games from validation
-                             and test openings: reference scores and val labels
-  games_<kind>_<opening>.json  the teacher's game for every answer
-Each JSONL line is one state:
-  {"h": [[guess, pattern], ...], "O": [optimal guesses], "n": #answers left,
-   "v": V(s) summed over those answers (-1 for the empty history),
-   "best": solver's guess, "q": {guess: Q(s, guess)}, "src": "teacher"|"perturbed"}
-A shard is written atomically, so rerunning skips finished shards.
+"""
+Generate the labelled datasets for both settings (resumable, parallel).
 """
 import argparse
 import gzip
