@@ -1,13 +1,14 @@
-"""Generate teacher games and labelled training states.
+"""
+Generate teacher games and labelled training states.
 
-A *game* is played by the teacher for one answer: start from a forced prefix
+A game is played by the teacher for one answer: start from a forced prefix
 (e.g. an opening word), then repeatedly play the solver's own best guess until
 the answer is found. Every state reached after the prefix becomes a training
 example, labelled with its optimal set O_s.
 
 Perturbed games replace the teacher's guess at one later turn with a uniformly
 random accepted word, then let the teacher continue (noise injection, DART).
-The state before the random guess keeps its correct label; the random guess
+The state before the random guess keeps its correct label. The random guess
 only ever appears in the input history, never as a target.
 """
 from __future__ import annotations
@@ -20,7 +21,9 @@ from wordle.teacher import INFINITY, Label, Solver, label_states
 
 
 def opening_ranking(answer_pool_idx=None) -> list[tuple[str, float]]:
-    """All accepted guesses ranked by first-turn entropy (Equation 1)."""
+    """
+    All accepted guesses ranked by first-turn entropy
+    """
     import numpy as np
     idx = np.arange(len(core.answers())) if answer_pool_idx is None else np.asarray(answer_pool_idx)
     h = core.entropies(idx)
@@ -31,11 +34,12 @@ def opening_ranking(answer_pool_idx=None) -> list[tuple[str, float]]:
 
 def play_teacher_games(solver: Solver, answers: list[str], prefix_fn, k: int = 5,
                        answer_pool_idx=None, max_turns: int = 6):
-    """Play one teacher game per answer.
-
-    prefix_fn(answer) -> list of forced guesses (e.g. [opening]); the teacher
-    plays every later turn. Returns (labels_by_state, games) where games maps
-    answer -> list of guesses. States are labelled once, in batches per turn.
+    """
+    Play one teacher game per answer.
+    prefix_fn(answer) -> list of forced guesses (e.g. [opening]).
+    The teacher plays every later turn. 
+    Returns (labels_by_state, games) where games maps answer -> list of guesses. 
+    States are labelled once, in batches per turn.
     """
     labels: dict[tuple, Label] = {}
     games = {}
@@ -70,8 +74,10 @@ def play_teacher_games(solver: Solver, answers: list[str], prefix_fn, k: int = 5
 
 
 def perturbed_prefixes(games: dict, rng: random.Random, turns=(2, 3), n_per_game: int = 1):
-    """For teacher games, build prefixes that copy the teacher's first t-1 guesses
-    and then play one random accepted word at turn t."""
+    """
+    For teacher games, build prefixes that copy the teacher's first t-1 guesses
+    and then play one random accepted word at turn t.
+    """
     G = core.guesses()
     out = defaultdict(list)
     for a, seq in games.items():

@@ -1,4 +1,6 @@
-"""Load generated shards into tensors for training."""
+"""
+Load generated shards into tensors for training.
+"""
 from __future__ import annotations
 
 import glob
@@ -15,7 +17,10 @@ MAX_O = 6   # solver's guess + 5 shortlisted guesses
 
 
 def encode_history(hist):
-    """history -> (letters (5,5), colors (5,5), n_turns); unused turns are zero."""
+    """
+    history -> (letters (5,5), colors (5,5), n_turns).
+    Unused turns are zero.
+    """
     L = np.zeros((5, 5), dtype=np.int8)
     C = np.zeros((5, 5), dtype=np.int8)
     for t, (g, p) in enumerate(hist):
@@ -31,7 +36,9 @@ def read_shard(path):
 
 
 def load_states(setting: str, kind: str = "train", openings=None, keep_keys=False):
-    """Return dict of numpy arrays for all states in matching shards."""
+    """
+    Return dict of numpy arrays for all states in matching shards.
+    """
     gi = core.guess_index()
     files = sorted(glob.glob(os.path.join(GEN, setting, f"{kind}_*.jsonl.gz")))
     if openings is not None:
@@ -67,14 +74,12 @@ TEACHER_OPENING = {"closed": "salet", "heldout": "slate"}
 
 
 def visit_counts(setting: str) -> dict:
-    """How many game decisions are made in each state across all training games.
-
+    """
+    How many game decisions are made in each state across all training games.
     Teacher games count every state after their (forced) opening, plus the empty
     history for games that start with the teacher's own optimal opening. Perturbed
     games count every state after the random guess (the teacher's continuation is
-    rebuilt from the stored labels, which is deterministic). Training on states in
-    proportion to these counts is ordinary imitation of whole games; uniform
-    sampling over distinct states would give the opening decision a single example.
+    rebuilt from the stored labels, which is deterministic). 
     """
     import collections
     d = os.path.join(GEN, setting)
