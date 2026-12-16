@@ -1,9 +1,10 @@
-"""Cross-check stored labels against fresh solver processes.
-
-For a random sample of states from each chosen shard, recompute V(s), the
-solver's guess and Q(s, g) for the stored optimal set in a *new* solver process,
-with the queries in random order, and report any disagreement.
-Usage: python scripts/check_labels.py closed 40 [shard names ...]
+"""
+Sanity check on training labels
+For a random sample of stored training states, 
+the script starts a fresh copy of the optimal solver
+and recomputes each state's optimal value V(s) and the scores Q(s, g) 
+of the guesses stored as optimal. 
+Report any disagreement.
 """
 import glob
 import json
@@ -12,8 +13,8 @@ import random
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from wordle import core, teacher  # noqa: E402
-from wordle.dataset import read_shard  # noqa: E402
+from wordle import core, teacher 
+from wordle.dataset import read_shard
 
 
 def main():
