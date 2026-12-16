@@ -80,7 +80,7 @@ Our best network, the **large Transformer**, won **99.6%** of games with familia
 
 ## Model
 
-![The game history passes through tile embeddings and one of three encoders. The resulting query scores all accepted guesses using a shared word encoder.](readme-assets/architecture.png)
+![The game history passes through tile embeddings and one of three encoders. The resulting query scores all accepted guesses using a shared word encoder.](readme_figures/architecture.png)
 
 *Figure 1. Each model uses one of the three paths through the middle of the diagram. The paths share the same input format, word scoring method and training objective.*
 
@@ -147,7 +147,7 @@ We trained **11 configurations per setting**. We varied GRU hidden size (128, 25
 
 We held the optimizer settings fixed across runs. We used AdamW for 30,000 steps with batches of 256, weight decay of 0.01 and a gradient norm limit of 1.0. The learning rate rose to 0.0003 over 1,000 steps, then followed a cosine schedule down to 0.00003. Transformer dropout was 0.1.
 
-![Training loss falls in both settings. The best validation scores are 3.593 guesses at step 27,500 in the closed world and 5.589 at step 30,000 on held-out answers.](readme-assets/training.png)
+![Training loss falls in both settings. The best validation scores are 3.593 guesses at step 27,500 in the closed world and 5.589 at step 30,000 on held-out answers.](readme_figures/training.png)
 
 *Figure 2. Each point shows the mean training loss over 2,500 steps or the mean guesses in complete validation games. Circles mark the checkpoints with the fewest validation guesses. Training loss fell in both runs, but the gap in validation performance persisted.*
 
@@ -165,7 +165,7 @@ A **win** means solving the puzzle within six guesses. We count a loss as seven 
 | Large per-letter GRU | 96.9% | 3.780 | 0.320 | 37.5% | 6.086 |
 | **Large Transformer** | **99.6%** | **3.574** | **0.113** | **53.9%** | **5.720** |
 
-![The Transformer has the smallest gap among networks at all sizes. Late rule errors become much more common on unseen answers.](readme-assets/results.png)
+![The Transformer has the smallest gap among networks at all sizes. Late rule errors become much more common on unseen answers.](readme_figures/results.png)
 
 *Figure 3. (a) The Transformer came closest to optimal play among the networks at every size. (b) In the closed world, optimal decisions rose from 50% on turn two to 97% on turn four. (c) On unseen answers, rule errors exceeded 70% on turns five and six.*
 
