@@ -1,4 +1,6 @@
-"""Load and clean the 2023 MCM Problem C human data (COMAP)."""
+"""
+Load and clean the 2023 MCM Problem C human data (COMAP).
+"""
 import os
 
 import numpy as np
@@ -12,12 +14,13 @@ FIXES = {"naïve": "naive", "clen": "clean"}
 
 
 def load_mcm(path=RAW):
-    """Return (clean dataframe, list of cleaning notes).
-
-    Cleaning: strip and lower-case words; fix two misspelt answers; drop days whose
-    seven percentages do not sum to 100 +/- 5 (rounding); flag (but keep) a
-    reported-results count that is ~10x smaller than its neighbours, since only
-    the percentages are used."""
+    """
+    Return (clean dataframe, list of cleaning notes).
+    Cleaning: 
+    - strip and lower-case words
+    - fix two misspelt answers
+    - drop days whose seven percentages do not sum to 100 +/- 5
+    """
     df = pd.read_excel(path, header=None, skiprows=2).iloc[:, 1:13]
     df.columns = COLS
     notes = []
@@ -46,8 +49,10 @@ def load_mcm(path=RAW):
 
 
 def human_distribution(df, words=None):
-    """Mean of daily percentages over the given words (all days by default).
-    Returns (distribution over 1..6, X as fractions, mean guesses counting X as 7)."""
+    """
+    Mean of daily percentages over the given words (all days by default).
+    Returns (distribution over 1..6, X as fractions, mean guesses counting X as 7).
+    """
     d = df if words is None else df[df.word.isin(set(words))]
     p = d[["p1", "p2", "p3", "p4", "p5", "p6", "pX"]].to_numpy(float)
     p = p / p.sum(1, keepdims=True)
