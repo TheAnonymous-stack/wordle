@@ -1,8 +1,8 @@
-"""Closed-world models on the 232 held-out test words (answers they DID see in training).
-
-  (1) subset of the existing closed-world test games (5 forced test openings x 232 words)
-  (2) new games from the empty board, so the model picks its own opening, as the
-      held-out models and the LLMs do; written to runs/<run>/games_heldout_words.json
+"""
+Closed-world models on the 232 held-out test words (answers the models saw in training).
+Subset of the existing closed-world test games (5 forced test openings x 232 words)
+New games from the empty board, so the model picks its own opening, as the 
+held-out models and the LLMs do
 Writes results/closed_on_heldout_words.csv and .md. Mean guesses count a loss as 7.
 """
 import csv
