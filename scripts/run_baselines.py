@@ -1,12 +1,12 @@
-"""Play the test games with the non-neural baselines and the optimal solver.
-
+"""
+Play the test games with the non-neural baselines and the optimal solver.
 Writes results/baselines/<baseline>_<setting>_test.json, in the same format as
 the models' games files (closed-world keys are "opening|answer").
-  random_consistent  random answer still consistent with the feedback (seed 0)
-  letter_frequency   most common letters among the answers still possible
-  entropy            Equation 1, ties to possible answers (opens with SOARE)
-  optimal            Selby's exact solver (closed: from the forced openings,
-                     held out: its optimal SALET strategy on the full answer list)
+  random_consistent:  random answer still consistent with the feedback (seed 0)
+  letter_frequency:   most common letters among the answers still possible
+  entropy:            Equation 1, ties to possible answers (opens with SOARE)
+  optimal:            Selby's exact solver (closed: from the forced openings,
+                      held out: its optimal SALET strategy on the full answer list)
 """
 import json
 import os

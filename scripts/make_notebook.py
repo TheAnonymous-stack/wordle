@@ -1,4 +1,6 @@
-"""Write colab_train.ipynb (run: python scripts/make_notebook.py)."""
+"""
+Write colab_train.ipynb (run: python scripts/make_notebook.py).
+"""
 import json
 import os
 
@@ -21,16 +23,13 @@ cells = [
 Trains all 22 runs from the proposal (3 models x 3 sizes x 2 settings, plus the
 2- and 6-layer Transformers in both settings) and records their test games.
 
-**Before running:** upload the project's `code/` folder to your Google Drive (e.g. to
-`My Drive/CSC413/code`) and set `PROJECT` below. Use *Runtime > Change runtime type > GPU*.
-
 Every run saves checkpoints to Drive, so if Colab disconnects, just run the cells again:
 finished runs are skipped and unfinished ones resume from their last checkpoint.
 """),
     code("""
 from google.colab import drive
 drive.mount('/content/drive')
-PROJECT = '/content/drive/MyDrive/CSC413/code'   # <- change if you put it elsewhere
+PROJECT = '/content/drive/MyDrive/CSC413/code'
 import os, sys
 os.chdir(PROJECT); sys.path.insert(0, PROJECT)
 !nvidia-smi --query-gpu=name,memory.total --format=csv
@@ -40,12 +39,6 @@ os.chdir(PROJECT); sys.path.insert(0, PROJECT)
     code("""
 !pip -q install pytest
 !python -m pytest tests -q
-"""),
-    md("""
-## The 22 runs
-Each run trains for 30,000 steps (batch 256) and keeps the checkpoint with the best
-validation result in complete games; it then plays the test games. Expect roughly
-5-15 minutes per run on a T4.
 """),
     code("""
 RUNS = []

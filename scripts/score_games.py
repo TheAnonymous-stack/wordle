@@ -1,5 +1,5 @@
-"""Score recorded games with the exact solver (run where the solver is built).
-
+"""
+Score recorded games with the exact solver (run where the solver is built).
 For every decision a player made after any forced opening, with s the state
 before the guess and C the answers still possible (full 2,315-word list):
   optimal        Q(s, g) == V(s)
@@ -8,12 +8,6 @@ before the guess and C the answers still possible (full 2,315-word list):
   rule error     not optimal and not consistent
   strategy error not optimal but consistent
   uninformative  not consistent and its feedback is identical for every word in C
-First-turn decisions (choosing an opening) use Selby's proven first-word values,
-or his n=100 upper bounds for words without a proof (flagged approx_open).
-
-Usage:
-  python scripts/score_games.py runs/<run>/games_test.json [more files ...]
-Writes <file>.scored.json next to each input (skips files already scored).
 """
 import json
 import os

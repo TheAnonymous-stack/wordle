@@ -1,7 +1,7 @@
-"""Figures for the final report, drawn at their printed size (NeurIPS text width 5.5 in)
+"""
+Figures for the final report, drawn at their printed size
 so that the text in them is about the size of the caption text.
-
-  paper_data.pdf     (a) one-letter neighbourhoods of the answers, (b) guess-count
+  paper_data.pdf     one-letter neighbourhoods of the answers, guess-count
                      distributions of the optimal solver, the entropy heuristic and humans
   paper_gap.pdf      gap to the optimal solver vs core size, both settings
   paper_turns.pdf    decision categories by turn, large Transformer, both settings

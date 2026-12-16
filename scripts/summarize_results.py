@@ -1,12 +1,10 @@
-"""Aggregate scored games into results tables.
-
+"""
+Aggregate scored games into results tables.
 Reads every *_test.scored.json under runs/ and results/baselines/, together with
 the matching games file, and writes:
   results/summary.csv          one row per player and setting
   results/errors_by_turn.csv   decision categories by turn
   results/summary.md           the same tables as markdown
-Game-level gap to optimal is computed on exactly the same games as the
-optimal solver (same answers and, in the closed world, the same openings).
 """
 import csv
 import glob

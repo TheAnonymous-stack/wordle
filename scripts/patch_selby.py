@@ -1,7 +1,6 @@
-"""Create wordle_query.cpp: Selby's solver with a batch query mode (-Q).
-
-The original wordle.cpp is left untouched. The patch adds a -Q option; when it is
-given, the program reads game-state queries from stdin (one per line, in the
+"""
+Create wordle_query.cpp: Selby's solver with a batch query mode (-Q).
+The -Q option allows the program to read game-state queries from stdin (one per line, in the
 solver's -w syntax) and answers each with the solver's exact search, reusing the
 solver's cache across queries. This avoids the ~0.7 s start-up cost per query.
 """

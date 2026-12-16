@@ -1,12 +1,12 @@
-"""Fix the openings and the held-out answer split (seeded) -> data/splits.json.
-
-Openings are ranked by first-turn entropy (Equation 1) over the 2,315 answers,
-excluding SALET (the teacher's own optimal opening, whose games are always used):
-  train openings      = ranks 1-50
+"""
+Fix the openings and the held-out answer split to data/splits.json.
+Openings are ranked by first-turn entropy over the 2,315 answers,
+excluding SALET (the teacher's own optimal opening):
+  train openings = ranks 1-50
   validation openings = ranks 51-55
-  test openings       = ranks 56-60
+  test openings = ranks 56-60
 Held-out split: 1,852 / 231 / 232 answers, stratified by the number of guesses
-the optimal solver (SALET tree) needs for each answer.
+the optimal solver needs for each answer.
 """
 import json
 import os
