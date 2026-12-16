@@ -1,6 +1,6 @@
-"""Results figures (results/figures/res_*.pdf/.png) from results/summary.csv,
+"""
+Results figures (results/figures/res_*.pdf/.png) from results/summary.csv,
 results/errors_by_turn.csv and results/heldout_diagnostics.csv.
-
   res_gap_vs_size      RQ1/RQ4: gap to optimal vs core size, per architecture, both settings
   res_decisions        RQ2: share of optimal guesses, strategy errors and rule errors
   res_rule_by_turn     RQ2: rule-error rate by turn (closed world, large models)
