@@ -1,11 +1,10 @@
-"""Exploratory analysis (proposal, Section 3, 'Planned exploratory analysis').
-
+"""
+Exploratory analysis
 Writes results/figures/eda_*.pdf/.png and results/eda_stats.json:
-  (a) letter frequency by position over the 2,315 answers
-  (b) neighbourhood sizes: for each answer, the largest group of answers that
-      differ from it in a single position (e.g. _ATCH -> batch, catch, ...)
-  (c) share of answers with a repeated letter
-  (d) guess-count distributions: optimal solver, entropy heuristic, humans (MCM)
+  - letter frequency by position over the 2,315 answers
+  - neighbourhood sizes: for each answer, the largest group of answers that differ from it in a single position
+  - share of answers with a repeated letter
+  - guess-count distributions: optimal solver, entropy heuristic, humans
 """
 import json
 import os
