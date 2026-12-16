@@ -1,9 +1,9 @@
-"""Held-out diagnostics: seen vs unseen answers, and the end-game behaviour.
-
+"""
+Held-out diagnostics: seen vs unseen answers, and the behaviour when only 1 or 2 possible answers remain.
 For every held-out run (best checkpoint):
-  * plays 232 answers it WAS trained on (fixed random sample) and the 232 test
-    answers it was not (from games_test.json), and compares win rates;
-  * at every test decision where at most two answers are still possible, records
+  - plays 232 answers it was trained on (fixed random sample) and the 232 test
+    answers it was not (from games_test.json), and compares win rates
+  - at every test decision where at most two answers are still possible, records
     whether the model guessed one of them and the rank of the true answer among
     the 12,972 scored words.
 Writes results/heldout_diagnostics.csv.
